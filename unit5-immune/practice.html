@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מערכת החיסון: בדיקה עצמית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/farm.css?v=202612312300">
+<link rel="stylesheet" href="../assets/digest.css?v=202612312300">
+<link rel="stylesheet" href="../assets/lab-farm.css?v=202612312300">
+</head>
+<body>
+<div class="sgate" id="gate"><div class="gbox" role="dialog" aria-modal="true" aria-labelledby="gTitle"><h2 id="gTitle">לפני שמתחילים</h2><p>כתבו את השם והכיתה שלכם. הם יופיעו בקובץ שתעלו למשימה ב־Classroom.</p><label>שם מלא<input id="gName" autocomplete="name"></label><label>כיתה<input id="gClass"></label><p class="gerr" id="gErr"></p><div class="row"><button class="btn" id="gGo">מתחילים</button></div></div></div>
+
+<div class="wrap">
+  <header class="bar">
+    <span class="brand">🛡️ מערכת החיסון · בדיקה עצמית</span>
+    <span class="chip" data-fill="name" aria-label="שם התלמיד/ה"></span>
+    <a class="linkbtn" href="index.html?v=202612312300">→ לדף היחידה</a>
+  </header>
+  <nav class="cmap" id="cmap" aria-label="רצף היחידות"></nav>
+
+  <section class="hero">
+    <h1>בדיקה עצמית: מחלות ומערכת החיסון</h1>
+    <p><b>קצר וממוקד, כ־10 דקות.</b> ניסיון אחד לכל שאלה. אחרי שעונים, השאלה ננעלת ומופיעים התשובה הנכונה וההסבר. בסוף מורידים קובץ PDF ומעלים אותו למשימה ב־Classroom.</p>
+    <div class="routine"><b>1 ✍️ שש שאלות אמריקאיות</b><i>←</i><b>2 🔗 התאמת מושגים</b><i>←</i><b>⬇ קובץ</b></div>
+  </section>
+
+  <div class="part-h"><span class="eartag"><span>1</span></span><h2>שאלות אמריקאיות מבחינות הבגרות</h2></div>
+  <div id="qs" style="display:grid;gap:14px"></div>
+
+  <div class="part-h"><span class="eartag"><span>2</span></span><h2>מושגים במערכת החיסון</h2></div>
+  <section class="card">
+    <p>בחרו לכל תיאור את המושג המתאים. בדיקה אחת.</p>
+    <div class="match" id="ud"></div>
+    <button class="ck" id="udBtn" style="margin-top:10px">בדיקה</button>
+    <div class="fb" id="udFb" role="status"></div>
+    <p class="src">מקור: מילון המושגים של היחידה, לפי תוכנית הלימודים ה8</p>
+  </section>
+
+  <section class="card">
+    <h3>⬇ סיימתם? מורידים את הקובץ</h3>
+    <p class="hint">בקובץ: השם, כמה תשובות נכונות היו בניסיון הראשון, כל התשובות שלכם ודף הטעויות. אחר כך מעלים אותו למשימה ב־Classroom.</p>
+    <button class="dl" id="dl">⬇ הורדת קובץ PDF</button><p class="hint" id="dlmsg"></p>
+  </section>
+
+  <footer>מדעי החקלאות · יחידה 6: מחלות ומערכת החיסון · השאלות האמריקאיות מבחינות הבגרות במדעי החקלאות (שאלון 46381), 2018 עד 2023. ההסברים לפי המצגת.</footer>
+</div>
+<div id="report"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../assets/course.js?v=202612312300"></script>
+<script src="../assets/lab.js?v=202612312300"></script>
+<script src="../assets/pdf.js?v=202612312300"></script>
+<script>
+renderCourse($('cmap'), 6, '../');
+
+/* ---------- 1. שאלות אמריקאיות ---------- */
+const Q = [
+  {"src": "בגרות 2023, שאלה 10 · מצגת, שקפים 5 עד 6", "stem": "איזו מחלה היא מידבקת?", "opts": ["מחלה תורשתית", "מחלה תזונתית", "מחלה זיהומית", "מחלה ניוונית"], "ans": 2, "ok": "נכון. מחלה זיהומית נגרמת מגורם מחלה חי או מנגיף, שיכול לעבור מבעל חיים אחד לאחר.", "no": ["מחלה תורשתית עוברת בגנים מהורים לצאצאים, ולא בהדבקה.", "מחלה תזונתית נגרמת מחוסר, מעודף או מחוסר איזון במזון, ואינה עוברת בין בעלי חיים.", "", "מחלה ניוונית נגרמת מפגיעה הדרגתית ברקמות, ואינה עוברת בין בעלי חיים."]},
+  {"src": "בגרות 2019, שאלה 9 · מצגת, שקף 9", "stem": "מהי מחלה זואונוטית?", "opts": ["מחלה מסכנת חיים.", "מחלה שהגורם לה הוא נגיף.", "מחלה שהגורם לה הוא חיידק.", "מחלה שעוברת מבעלי חיים לבני אדם."], "ans": 3, "ok": "נכון. מה שקובע הוא המעבר מבעלי חיים לבני אדם, ולא סוג הגורם. לדוגמה: כלבת (נגיף) וברוצלוזיס (חיידק).", "no": ["יש מחלות זואונוטיות קלות וקשות. חומרת המחלה אינה חלק מההגדרה.", "יש מחלות זואונוטיות נגיפיות, אבל גם חיידקיות וטפיליות.", "יש מחלות זואונוטיות חיידקיות, אבל גם נגיפיות וטפיליות.", ""]},
+  {"src": "בגרות 2022, שאלה 5 · מצגת, שקף 10", "stem": "מהו היתרון של חיידק שנהפך לנבג?", "opts": ["יש לו יכולת להתרבות במהירות.", "יש לו יכולת השמדה עצמית.", "יש לו יכולת גבוהה לשרוד.", "יש לו יכולת גבוהה ליצור מוטציות."], "ans": 2, "ok": "נכון. לנבג מעטפת עבה ומעט מים, והוא שורד חום, יובש וחומרי חיטוי. בתנאים מתאימים הוא חוזר להיות חיידק פעיל.", "no": ["נבג אינו מתרבה. רק אחרי שהוא חוזר להיות חיידק פעיל מתחילה שוב התרבות.", "הנבג הוא מצב של הישרדות, ולא של השמדה.", "", "יצירת נבג אינה מגדילה את קצב המוטציות. החומר התורשתי בנבג מוגן."]},
+  {"src": "בגרות 2021, מועד נבצרים, שאלה 11 · מצגת, שקף 16", "stem": "לשפעת העופות בקרב העופות יש ארבעה שלבי התפתחות. סדרו את ארבעת השלבים לפי הסדר הנכון:", "opts": ["דגירה, החלמה, מחלה, הדבקה", "החלמה, מחלה, דגירה, הדבקה", "מחלה, דגירה, החלמה, הדבקה", "הדבקה, דגירה, מחלה, החלמה"], "ans": 3, "ok": "נכון. גורם המחלה חודר לגוף (הדבקה), מתרבה בלי סימנים (דגירה), מופיעים סימנים (מחלה), ולבסוף כמותו יורדת (החלמה).", "no": ["ההדבקה היא תמיד השלב הראשון, כי בלי חדירה של גורם המחלה אין דגירה ואין מחלה.", "זה הסדר ההפוך.", "ההדבקה קודמת למחלה, והדגירה נמצאת ביניהן.", ""]},
+  {"src": "בגרות 2018, שאלה 8 · מצגת, שקפים 31 ו־33", "stem": "איזה מן התאים ממלא תפקיד במערכת החיסונית?", "opts": ["תא עצם", "תא עצב", "תא דם אדום", "תא דם לבן"], "ans": 3, "ok": "נכון. תאי הדם הלבנים כוללים תאים בולעניים (קו ההגנה השני) ולימפוציטים (קו ההגנה השלישי).", "no": ["תאי עצם בונים את רקמת העצם ומתחזקים אותה.", "תאי עצב מעבירים מידע במערכת העצבים.", "תאי דם אדומים מובילים חמצן, ואינם חלק ממערכת החיסון.", ""]},
+  {"src": "בגרות 2022, שאלה 10 · מצגת, שקף 59", "stem": "מי קובע במדינת ישראל את משטר חיסוני החובה של בעלי החיים במשק החקלאי?", "opts": ["השירותים הווטרינריים.", "החקלאי במשק החקלאי.", "הווטרינר המטפל.", "המדריך החקלאי."], "ans": 0, "ok": "נכון. השירותים הווטרינריים במשרד החקלאות קובעים אילו חיסונים הם חובה, ומפקחים על הביצוע.", "no": ["", "החקלאי מחליט על חיסוני הרשות, בהתייעצות עם הווטרינר המטפל. את חיסוני החובה קובעת המדינה.", "הווטרינר המטפל מייעץ למשק ומחסן, אבל אינו קובע את חיסוני החובה.", "המדריך החקלאי מייעץ, ואין לו סמכות לקבוע חיסוני חובה."]}
+];
+renderQuestions($('qs'), Q, 'q');
+
+/* ---------- 2. התאמת מושגים ---------- */
+renderMatch($('ud'), [["אנטיגן", "חומר זר לגוף שמעורר תגובה חיסונית"], ["נוגדן", "חלבון שנקשר באופן ייחודי לאנטיגן מסוים"], ["תא זיכרון", "נשאר בגוף אחרי החשיפה הראשונה, ומאפשר תגובה מהירה בחשיפה חוזרת"], ["תא בולעני", "תא דם לבן שבולע גורמי מחלה ומפרק אותם"], ["נסיוב", "תכשיר שמכיל נוגדנים מוכנים, ומשמש לחיסון סביל"], ["דגירה", "הזמן מן ההדבקה ועד הופעת סימני המחלה"]], $('udBtn'), $('udFb'), 'מושגים במערכת החיסון');
+
+$('dl').onclick = () => { if (!(window.STUDENT && window.STUDENT.name)) { $('gate').hidden = false; $('gErr').textContent = 'לפני ההורדה: כתבו שם וכיתה, הם יופיעו בקובץ.'; $('gName').focus(); window.AFTER_GATE = () => $('dl').click(); return } labPdf('בדיקה עצמית: מערכת החיסון', 'בדיקה-עצמית-מערכת-החיסון') };
+</script>
+<script>(function(){const g=document.getElementById('gate'),n=document.getElementById('gName'),c=document.getElementById('gClass');
+try{const s=JSON.parse(localStorage.getItem('haklaut-student')||'{}');n.value=s.name||'';c.value=s.cls||''}catch(e){}
+document.getElementById('gGo').onclick=()=>{const nm=n.value.trim(),cl=c.value.trim();
+ if(nm.length<2||!cl){document.getElementById('gErr').textContent='כתבו שם (לפחות 2 אותיות) וכיתה.';return}
+ try{localStorage.setItem('haklaut-student',JSON.stringify({name:nm,cls:cl}))}catch(e){}
+ document.querySelectorAll('[data-fill="name"]').forEach(e=>{if('value' in e)e.value=nm;else e.textContent='👋 '+nm});
+ window.STUDENT={name:nm,cls:cl};g.hidden=true;if(window.AFTER_GATE){const f=window.AFTER_GATE;window.AFTER_GATE=null;f()}};
+n.focus()})();</script>
+<a id="tohu-home" href="../index.html" aria-label="חזרה לדף הבית" style="position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#2f5d3a;color:#fff;font:700 15px Assistant,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);direction:rtl">🏠 בית</a>
+</body>
+</html>
